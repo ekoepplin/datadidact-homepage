@@ -21,6 +21,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Commit message convention: Conventional Commits via `cz`
 - Run linter before commit in git hook: `biome check --write src`
 
+## STYLE GUIDE
+- Read both before creating or editing a post or cover:
+  - `docs/style-guide.md`: cover images and general writing style.
+  - `docs/de-ai-voice.md`: required language editing pass (AI tells, editing order) on every draft.
+
 ## PROJECT ARCHITECTURE
 
 ### Tech Stack

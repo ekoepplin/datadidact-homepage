@@ -2,40 +2,40 @@
 title: "DuckLake: ACID Transactions for Your Data Lakehouse"
 pubDatetime: 2026-02-07T10:00:00+01:00
 description: "DuckLake brings ACID transactions, time travel, and schema evolution to your Parquet-based data lake—without the operational overhead of traditional lakehouse solutions."
-heroImage: /assets/img/2026/ducklake/ducklake.png
+heroImage: /assets/img/2026/ducklake/cover-drawing.jpg
 tags: ["ducklake", "duckdb", "data-lake", "analytics", "parquet", "dlt", "dbt", "elt"]
 ---
 
 ## What is DuckLake?
 
-DuckLake is an open table format that adds ACID transactions to Parquet files. It covers the same ground as Delta Lake or Apache Iceberg—snapshots, time travel, schema evolution—but takes a different architectural approach that trades ecosystem maturity for simplicity.
+DuckLake is an open table format that adds ACID transactions to Parquet files. It covers the same ground as Delta Lake or Apache Iceberg (snapshots, time travel, schema evolution), but takes a different architectural approach that trades ecosystem maturity for simplicity.
 
 > Much of the inspiration for this article comes from the [DuckLake presentation](https://www.youtube.com/watch?v=zeonmOO9jm4) by DuckDB creators Hannes Mühleisen and Mark Raasveldt. The presentation covers the design rationale and architectural decisions behind DuckLake.
 
-The core idea: **lakehouse table formats got complex because they tried to make blob storage behave like a transactional metadata store.** DuckLake takes a different route—put all metadata (catalog + table metadata) into a real SQL database, and keep the actual data as Parquet on object storage.
+The core idea: **lakehouse table formats got complex because they tried to make blob storage behave like a transactional metadata store.** DuckLake takes a different route. All metadata (catalog + table metadata) goes into a real SQL database, and the actual data stays as Parquet on object storage.
 
 ## The Metadata File Forest Problem
 
 Parquet files are excellent for analytical workloads: columnar storage, efficient compression, and universal support across tools. But they lack transaction semantics. What happens when two processes write to the same dataset? How do you roll back a failed write? How do you query data as it existed yesterday?
 
-Apache Iceberg, Delta Lake, and Apache Hudi solve these problems by storing metadata alongside data as files in blob storage: JSON manifests, Avro snapshots, checkpoint files, transaction logs. Over time this creates what you might call a **metadata file forest**—lots of small files that need to be read, reconciled, and garbage-collected just to answer the question "what is the current state of this table?"
+Apache Iceberg, Delta Lake, and Apache Hudi solve these problems by storing metadata alongside data as files in blob storage: JSON manifests, Avro snapshots, checkpoint files, transaction logs. Over time this creates what you might call a **metadata file forest**: lots of small files that need to be read, reconciled, and garbage-collected just to answer the question "what is the current state of this table?"
 
 In practice, this leads to a few pain points:
 
 - **Metadata bloat**: Manifest lists and snapshot files accumulate over time, requiring periodic compaction and cleanup
-- **Cold start latency**: Reading the current table state means fetching and parsing multiple metadata files from object storage—each with its own network round-trip
+- **Cold start latency**: Reading the current table state means fetching and parsing multiple metadata files from object storage, each with its own network round-trip
 - **Atomicity gymnastics**: Object stores don't support atomic multi-file writes, so formats rely on rename-based commits and optimistic concurrency that can get tricky at scale
-- **Operational complexity**: You need Spark or a comparable engine just to manage metadata—compaction jobs, snapshot expiration, orphan file cleanup
+- **Operational complexity**: You need Spark or a comparable engine just to manage metadata: compaction jobs, snapshot expiration, orphan file cleanup
 
 ### Catalogs Are a Database Anyway
 
-The ecosystem recognized these issues and responded by adding *catalogs*—transactional services like the Hive Metastore, AWS Glue, or Nessie—that map table names to locations and versions. But this raises a reasonable question: **if you already need a database for some metadata, why not put *all* metadata there?**
+The ecosystem recognized these issues and responded by adding *catalogs*: transactional services like the Hive Metastore, AWS Glue, or Nessie that map table names to locations and versions. But this raises a reasonable question: **if you already need a database for some metadata, why not put *all* metadata there?**
 
 That's the bet DuckLake makes.
 
 ## How DuckLake Works
 
-DuckLake stores all metadata—schemas, snapshots, column statistics, partition info—in relational tables using standard SQL transactions. The metadata database can be:
+DuckLake stores all metadata (schemas, snapshots, column statistics, partition info) in relational tables using standard SQL transactions. The metadata database can be:
 
 - **DuckDB or SQLite** for local/embedded use (single-file, zero config)
 - **PostgreSQL or MySQL** for multi-user, server-based deployments
@@ -65,13 +65,13 @@ Data stays as Parquet files on whatever storage you're already using: local file
 └─────────────────────────────────────────┘
 ```
 
-The basic insight is that metadata operations—schema lookups, snapshot resolution, statistics queries—are exactly the kind of work SQL databases have been doing well for decades.
+The basic insight is that metadata operations (schema lookups, snapshot resolution, statistics queries) are exactly the kind of work SQL databases have been doing well for decades.
 
 ## What You Get
 
 ### ACID Transactions Across Multiple Tables
 
-Because metadata lives in a SQL database, concurrent readers and writers are handled by the database's own transaction machinery. Failed writes don't leave corrupted state. You also get **cross-table transactions**—insert into a fact table and update a dimension table in a single atomic operation. With file-based formats, this is difficult to achieve.
+Because metadata lives in a SQL database, concurrent readers and writers are handled by the database's own transaction machinery. Failed writes don't leave corrupted state. You also get **cross-table transactions**: insert into a fact table and update a dimension table in a single atomic operation. With file-based formats, this is difficult to achieve.
 
 ### Snapshots and Time Travel
 
@@ -83,21 +83,21 @@ You can add columns, rename fields, and change types without rewriting data. The
 
 ### Isolation
 
-Read and write operations are isolated from each other. Long-running analytical queries see a consistent snapshot while concurrent writes proceed. This comes from the SQL metadata store's transaction isolation—it's not something DuckLake had to invent.
+Read and write operations are isolated from each other. Long-running analytical queries see a consistent snapshot while concurrent writes proceed. This comes from the SQL metadata store's transaction isolation. It's not something DuckLake had to invent.
 
 ### Minimal Setup (for Local Use)
 
-In local mode, DuckLake needs no servers or configuration files. With DuckDB or SQLite as the catalog, you can get a transactional lakehouse running on your laptop in a couple of minutes. That said, "lakehouse on your laptop" is more useful for development and testing than for production—for that, you'll want a proper catalog backend.
+In local mode, DuckLake needs no servers or configuration files. With DuckDB or SQLite as the catalog, you can get a transactional lakehouse running on your laptop in a couple of minutes. That said, "lakehouse on your laptop" is more useful for development and testing than for production. For production, you'll want a proper catalog backend.
 
 ## Where MotherDuck Fits In
 
-For production use, MotherDuck offers a managed DuckLake experience: hosted catalog, compute close to your data, and automatic optimization. The model is **bring your own bucket**—your Parquet data stays in your S3 or GCS account, MotherDuck handles the catalog and compute.
+For production use, MotherDuck offers a managed DuckLake experience: hosted catalog, compute close to your data, and automatic optimization. The model is **bring your own bucket**: your Parquet data stays in your S3 or GCS account, MotherDuck handles the catalog and compute.
 
 The practical upgrade path looks like: start local with DuckDB for development, use PostgreSQL as the catalog when you need multi-user access, and move to MotherDuck if you want someone else to manage the infrastructure.
 
 ## DuckLake in Practice: A Real ELT Pipeline
 
-A reference implementation—[dwh-on-a-lake](https://github.com/ekoepplin/dwh-on-a-lake)—demonstrates an end-to-end ELT pipeline using three open-source tools:
+A reference implementation, [dwh-on-a-lake](https://github.com/ekoepplin/dwh-on-a-lake), demonstrates an end-to-end ELT pipeline using three open-source tools:
 
 - **[dlt](https://dlthub.com/)** (data load tool) for ingestion
 - **[dbt](https://www.getdbt.com/)** for transformation
@@ -107,7 +107,7 @@ The stack is Python files, SQL files, and YAML. It runs locally without any infr
 
 ### Ingestion: dlt Into DuckLake
 
-dlt handles extraction and loading. The important pattern here is `write_disposition="merge"` with a `primary_key`—dlt writes into DuckLake, and DuckLake handles deduplication as part of the transaction:
+dlt handles extraction and loading. The important pattern here is `write_disposition="merge"` with a `primary_key`: dlt writes into DuckLake, and DuckLake handles deduplication as part of the transaction:
 
 ```python
 @dlt.resource(
@@ -124,7 +124,7 @@ def get_articles_us_en(api_key=dlt.secrets.value):
         yield validated.model_dump(mode="json")
 ```
 
-Run this pipeline twice with overlapping data and DuckLake's merge handles the dedup—you don't write any dedup logic yourself. If a load fails mid-way, the transaction rolls back and you don't end up with partial state.
+Run this pipeline twice with overlapping data and DuckLake's merge handles the dedup. You don't write any dedup logic yourself. If a load fails mid-way, the transaction rolls back and you don't end up with partial state.
 
 The pipeline target is a single CLI flag:
 
@@ -164,7 +164,7 @@ motherduck:
   is_ducklake: true
 ```
 
-From here, dbt models look like standard SQL—the staging layer renames and standardizes columns, the intermediate layer enriches with derived fields, and the mart layer aggregates for reporting:
+From here, dbt models look like standard SQL. The staging layer renames and standardizes columns, the intermediate layer enriches with derived fields, and the mart layer aggregates for reporting:
 
 ```sql
 -- mart_newsapi__articles.sql
@@ -179,7 +179,7 @@ GROUP BY article_date, source_name
 ORDER BY article_date DESC, source_name
 ```
 
-There's no DuckLake-specific syntax in the models. As far as dbt is concerned, it's reading and writing tables—it doesn't need to know those tables are backed by Parquet files managed through a DuckLake catalog.
+There's no DuckLake-specific syntax in the models. As far as dbt is concerned, it's reading and writing tables. It doesn't need to know those tables are backed by Parquet files managed through a DuckLake catalog.
 
 ### Data Quality at Every Layer
 
@@ -218,7 +218,7 @@ Identical code at every layer. The only difference is the connection string. The
 
 Time travel enables querying historical table states. Every write creates a snapshot, and because snapshots are rows in a SQL table, querying history is just SQL. The following examples use the dwh-on-a-lake pipeline to demonstrate these capabilities.
 
-First, attach the local DuckLake catalog—this is the same catalog that dlt writes to and dbt reads from:
+First, attach the local DuckLake catalog. This is the same catalog that dlt writes to and dbt reads from:
 
 ```sql
 INSTALL ducklake; LOAD ducklake;
@@ -264,7 +264,7 @@ ORDER BY published_at DESC
 LIMIT 10;
 ```
 
-You can also attach the entire catalog at a point in time—useful when you want the raw articles *and* the dbt models to reflect the same historical moment:
+You can also attach the entire catalog at a point in time, useful when you want the raw articles *and* the dbt models to reflect the same historical moment:
 
 ```sql
 -- Attach the catalog as it existed before today's pipeline run
@@ -303,7 +303,7 @@ GROUP BY change_type;
 | update_preimage   | 7         |
 | update_postimage  | 7         |
 
-This tells you: between snapshot 1 and 2, dlt inserted 42 new articles and updated 7 existing ones (the merge on `url` in action). The `update_preimage` rows show the old values, `update_postimage` shows the new values—so you can see exactly which fields changed for each updated article.
+This tells you that between snapshot 1 and 2, dlt inserted 42 new articles and updated 7 existing ones (the merge on `url` in action). The `update_preimage` rows show the old values, `update_postimage` shows the new values, so you can see exactly which fields changed for each updated article.
 
 Want to see the actual before/after for those 7 updated articles?
 
@@ -333,7 +333,7 @@ FROM lake.table_changes(
 ORDER BY published_at DESC;
 ```
 
-Each row includes a `change_type` column (`insert`, `delete`, `update_preimage`, or `update_postimage`) alongside the full row data. This provides built-in change data capture, enabling tracing of how records entered and evolved across ingestion runs—useful for debugging unexpected merge behavior.
+Each row includes a `change_type` column (`insert`, `delete`, `update_preimage`, or `update_postimage`) alongside the full row data. This provides built-in change data capture, enabling tracing of how records entered and evolved across ingestion runs. Useful for debugging unexpected merge behavior.
 
 ### Annotating Snapshots
 
@@ -350,7 +350,7 @@ CALL lake.set_commit_message(
 COMMIT;
 ```
 
-The `author`, `commit_message`, and `extra_info` fields show up in `snapshots()` output—similar to `git log` but for data. Combined with dlt's built-in `_dlt_load_id` column on every row, you can trace a record back to the pipeline run and snapshot that produced it.
+The `author`, `commit_message`, and `extra_info` fields show up in `snapshots()` output, similar to `git log` but for data. Combined with dlt's built-in `_dlt_load_id` column on every row, you can trace a record back to the pipeline run and snapshot that produced it.
 
 ## When Does DuckLake Make Sense?
 
@@ -361,7 +361,7 @@ DuckLake is a good fit when:
 - **Your team is small**: You'd rather manage a PostgreSQL instance (or use MotherDuck) than operate Spark clusters for metadata management
 - **You're already using DuckDB**: DuckLake is a natural extension if DuckDB is already part of your stack
 
-The tradeoffs are real, though. You're adding a dependency on a SQL database for metadata—if that database goes down, your lakehouse is unavailable. The ecosystem is much younger than Iceberg or Delta, which means less tooling, fewer integrations, and less battle-testing at large scale. If you're running petabyte-scale workloads with dozens of concurrent writers, the established formats are probably still the safer choice.
+The tradeoffs are real, though. You're adding a dependency on a SQL database for metadata, and if that database goes down, your lakehouse is unavailable. The ecosystem is much younger than Iceberg or Delta, which means less tooling, fewer integrations, and less battle-testing at large scale. If you're running petabyte-scale workloads with dozens of concurrent writers, the established formats are probably still the safer choice.
 
 But for small-to-medium teams that want lakehouse semantics without the operational overhead, DuckLake is worth evaluating. It's an open format with a published specification, so you're not locked into a single query engine.
 
@@ -397,7 +397,7 @@ SELECT * FROM ducklake_snapshots('my_lake', 'main', 'events');
 
 ### Full Reference Implementation
 
-If you want to see how the pieces fit together in a real pipeline, the [dwh-on-a-lake](https://github.com/ekoepplin/dwh-on-a-lake) repo has the full implementation—dlt ingestion, dbt transformations, data quality tests, and the DuckLake configuration covered in this post. Clone the repo, set a NewsAPI key, and run:
+If you want to see how the pieces fit together in a real pipeline, the [dwh-on-a-lake](https://github.com/ekoepplin/dwh-on-a-lake) repo has the full implementation: dlt ingestion, dbt transformations, data quality tests, and the DuckLake configuration covered in this post. Clone the repo, set a NewsAPI key, and run:
 
 ```bash
 make install       # Install dependencies

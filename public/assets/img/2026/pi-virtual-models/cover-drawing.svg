@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="900" viewBox="0 0 1420 900">
+  <defs>
+    <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+    </filter>
+    <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="21" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+    </filter>
+    <pattern id="lattice" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect x="4" y="4" width="26" height="26" rx="3" fill="none" stroke="#222" stroke-width="1.3"/>
+      <path d="M11 11 L23 23 M23 11 L11 23" stroke="#222" stroke-width="0.9"/>
+    </pattern>
+    <clipPath id="boxclip"><rect x="1062" y="250" width="270" height="92" rx="14"/></clipPath>
+  </defs>
+  <rect width="1420" height="900" fill="#FAF6ED"/>
+<g transform="translate(0,40)">
+
+  <!-- main strokes -->
+  <g id="art" filter="url(#pencil)" fill="none" stroke="#1d1d1d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- BRAIN left hemisphere (organic / cloud) -->
+    <path d="M703 192 C682 176 645 174 624 192 C598 176 557 186 549 216 C519 222 503 253 514 280 C493 302 499 338 525 350 C524 378 556 398 586 390 C606 412 646 414 666 400 C682 412 699 410 703 402"/>
+    <path d="M703 196 C700 260 706 330 703 402" stroke-width="1.6"/>
+    <path d="M620 200 C640 222 628 246 650 262 C672 276 690 262 696 284"/>
+    <path d="M553 222 C580 232 590 256 576 280 C566 298 584 318 608 316"/>
+    <path d="M520 286 C546 290 556 312 546 334"/>
+    <path d="M590 388 C598 366 624 356 640 368 C656 380 676 370 682 352"/>
+    <path d="M640 312 C660 300 684 318 690 338"/>
+    <path d="M600 240 C612 232 626 236 630 248"/>
+
+    <!-- BRAIN right hemisphere (circuit / local silicon) -->
+    <path d="M717 192 C738 176 775 174 796 192 C822 176 863 186 871 216 C901 222 917 253 906 280 C927 302 921 338 895 350 C896 378 864 398 834 390 C814 412 774 414 754 400 C738 412 721 410 717 402"/>
+    <path d="M717 196 C720 260 714 330 717 402" stroke-width="1.6"/>
+    <path d="M724 232 H770 L792 210 H812"/>
+    <circle cx="818" cy="210" r="5"/>
+    <path d="M724 270 H800 L826 244 H852"/>
+    <circle cx="858" cy="244" r="5"/>
+    <path d="M724 304 H858 L880 290"/>
+    <circle cx="885" cy="286" r="5"/>
+    <path d="M724 338 H790 L812 360 H846"/>
+    <circle cx="852" cy="360" r="5"/>
+    <path d="M760 304 V370 H780"/>
+    <circle cx="786" cy="370" r="4.5"/>
+    <rect x="806" y="292" width="0" height="0"/>
+
+    <!-- LEFT: cloud subscription -->
+    <path d="M160 304 C130 304 114 278 128 256 C118 228 146 202 176 212 C186 180 232 168 258 190 C276 168 324 172 334 204 C366 202 384 232 370 258 C386 282 364 308 336 304 Z"/>
+    <!-- renewal arrows inside cloud -->
+    <g stroke-width="1.8" transform="translate(0,-10)">
+      <path d="M190 244 V286 M169 265 H211 M175 250 L205 280 M205 250 L175 280"/>
+      <rect x="226" y="246" width="17" height="17"/><rect x="247" y="246" width="17" height="17"/>
+      <rect x="226" y="267" width="17" height="17"/><rect x="247" y="267" width="17" height="17"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(60 310 265)"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(120 310 265)"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(180 310 265)"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(240 310 265)"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(300 310 265)"/>
+    </g>
+    
+    <!-- subscription card hanging under cloud -->
+    <path d="M246 300 V330" stroke-width="1.6" stroke-dasharray="4 6"/>
+    <rect x="186" y="332" width="124" height="78" rx="9"/>
+    <path d="M186 352 H310" stroke-width="5"/>
+    <path d="M202 382 H246 M202 394 H230" stroke-width="1.6"/>
+    <rect x="270" y="376" width="24" height="18" rx="3" stroke-width="1.6"/>
+
+    <!-- RIGHT: HP ZGX box with lattice front -->
+    <rect x="1056" y="244" width="282" height="104" rx="18"/>
+    <rect x="1062" y="250" width="270" height="92" rx="14" stroke-width="1.4"/>
+    <rect x="1062" y="250" width="270" height="92" fill="url(#lattice)" stroke="none" clip-path="url(#boxclip)"/>
+    <path d="M1080 358 C1150 364 1250 364 1316 358" stroke-width="1.2"/>
+    <rect x="1080" y="266" width="64" height="60" rx="8" fill="#FAF6ED" stroke-width="1.6"/>
+    <path d="M1106 276 L1094 318 M1100 297 C1108 288 1118 290 1114 300 L1109 318 M1126 290 L1114 336 M1126 291 C1138 287 1140 302 1132 310 C1128 314 1122 314 1120 312" stroke-width="2.2"/>
+    <rect x="1240" y="274" width="76" height="44" rx="8" fill="#FAF6ED" stroke-width="1.6"/>
+    <path d="M1036 246 L1197 166 L1358 246" stroke-width="2.3"/>
+    <path d="M1036 246 V372 M1358 246 V372" stroke-width="1.4" stroke-dasharray="3 7"/>
+    <path d="M1300 218 V186 H1322 V229" stroke-width="2"/>
+
+    <!-- BOTTOM: laptop running Pi -->
+    <rect x="566" y="572" width="288" height="176" rx="10"/>
+    <rect x="580" y="586" width="260" height="148" rx="4" stroke-width="1.5"/>
+    <path d="M520 750 H900 L934 784 C934 790 930 794 924 794 H496 C490 794 486 790 486 784 Z"/>
+    <path d="M676 760 H744" stroke-width="1.6"/>
+    <!-- pi glyph + prompt -->
+    <g transform="translate(577.6,577.6) scale(0.136)" stroke-width="15">
+      <path d="M165 165 H517 V400 H400 V517 H282 V634 H165 Z"/>
+      <path d="M282 282 H400 V400 H282 Z"/>
+      <path d="M517 400 H634 V634 H517 Z"/>
+    </g>
+    
+    <path d="M602 684 H760 M602 698 H720 M602 712 H790" stroke-width="1.4"/>
+    <path d="M602 726 H624" stroke-width="3"/>
+
+    <!-- CONNECTIONS -->
+    <path d="M362 262 C420 252 466 262 506 278" stroke-width="1.6" stroke-dasharray="7 8"/>
+    <path d="M1050 292 C1000 300 956 296 914 284" stroke-width="1.6" stroke-dasharray="7 8"/>
+    <path d="M664 410 C660 470 676 520 690 566" stroke-width="1.6" stroke-dasharray="7 8"/>
+    <path d="M756 410 C760 470 744 520 730 566" stroke-width="1.6" stroke-dasharray="7 8"/>
+  </g>
+<g filter="url(#pencil2)" opacity="0.35" transform="translate(1.5,1)" fill="none" stroke="#1d1d1d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- BRAIN left hemisphere (organic / cloud) -->
+    <path d="M703 192 C682 176 645 174 624 192 C598 176 557 186 549 216 C519 222 503 253 514 280 C493 302 499 338 525 350 C524 378 556 398 586 390 C606 412 646 414 666 400 C682 412 699 410 703 402"/>
+    <path d="M703 196 C700 260 706 330 703 402" stroke-width="1.6"/>
+    <path d="M620 200 C640 222 628 246 650 262 C672 276 690 262 696 284"/>
+    <path d="M553 222 C580 232 590 256 576 280 C566 298 584 318 608 316"/>
+    <path d="M520 286 C546 290 556 312 546 334"/>
+    <path d="M590 388 C598 366 624 356 640 368 C656 380 676 370 682 352"/>
+    <path d="M640 312 C660 300 684 318 690 338"/>
+    <path d="M600 240 C612 232 626 236 630 248"/>
+
+    <!-- BRAIN right hemisphere (circuit / local silicon) -->
+    <path d="M717 192 C738 176 775 174 796 192 C822 176 863 186 871 216 C901 222 917 253 906 280 C927 302 921 338 895 350 C896 378 864 398 834 390 C814 412 774 414 754 400 C738 412 721 410 717 402"/>
+    <path d="M717 196 C720 260 714 330 717 402" stroke-width="1.6"/>
+    <path d="M724 232 H770 L792 210 H812"/>
+    <circle cx="818" cy="210" r="5"/>
+    <path d="M724 270 H800 L826 244 H852"/>
+    <circle cx="858" cy="244" r="5"/>
+    <path d="M724 304 H858 L880 290"/>
+    <circle cx="885" cy="286" r="5"/>
+    <path d="M724 338 H790 L812 360 H846"/>
+    <circle cx="852" cy="360" r="5"/>
+    <path d="M760 304 V370 H780"/>
+    <circle cx="786" cy="370" r="4.5"/>
+    <rect x="806" y="292" width="0" height="0"/>
+
+    <!-- LEFT: cloud subscription -->
+    <path d="M160 304 C130 304 114 278 128 256 C118 228 146 202 176 212 C186 180 232 168 258 190 C276 168 324 172 334 204 C366 202 384 232 370 258 C386 282 364 308 336 304 Z"/>
+    <!-- renewal arrows inside cloud -->
+    <g stroke-width="1.8" transform="translate(0,-10)">
+      <path d="M190 244 V286 M169 265 H211 M175 250 L205 280 M205 250 L175 280"/>
+      <rect x="226" y="246" width="17" height="17"/><rect x="247" y="246" width="17" height="17"/>
+      <rect x="226" y="267" width="17" height="17"/><rect x="247" y="267" width="17" height="17"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(60 310 265)"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(120 310 265)"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(180 310 265)"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(240 310 265)"/>
+      <ellipse cx="310" cy="256" rx="7" ry="12" transform="rotate(300 310 265)"/>
+    </g>
+    
+    <!-- subscription card hanging under cloud -->
+    <path d="M246 300 V330" stroke-width="1.6" stroke-dasharray="4 6"/>
+    <rect x="186" y="332" width="124" height="78" rx="9"/>
+    <path d="M186 352 H310" stroke-width="5"/>
+    <path d="M202 382 H246 M202 394 H230" stroke-width="1.6"/>
+    <rect x="270" y="376" width="24" height="18" rx="3" stroke-width="1.6"/>
+
+    <!-- RIGHT: HP ZGX box with lattice front -->
+    <rect x="1056" y="244" width="282" height="104" rx="18"/>
+    <rect x="1062" y="250" width="270" height="92" rx="14" stroke-width="1.4"/>
+    <rect x="1062" y="250" width="270" height="92" fill="url(#lattice)" stroke="none" clip-path="url(#boxclip)"/>
+    <path d="M1080 358 C1150 364 1250 364 1316 358" stroke-width="1.2"/>
+    <rect x="1080" y="266" width="64" height="60" rx="8" fill="#FAF6ED" stroke-width="1.6"/>
+    <path d="M1106 276 L1094 318 M1100 297 C1108 288 1118 290 1114 300 L1109 318 M1126 290 L1114 336 M1126 291 C1138 287 1140 302 1132 310 C1128 314 1122 314 1120 312" stroke-width="2.2"/>
+    <rect x="1240" y="274" width="76" height="44" rx="8" fill="#FAF6ED" stroke-width="1.6"/>
+    <path d="M1036 246 L1197 166 L1358 246" stroke-width="2.3"/>
+    <path d="M1036 246 V372 M1358 246 V372" stroke-width="1.4" stroke-dasharray="3 7"/>
+    <path d="M1300 218 V186 H1322 V229" stroke-width="2"/>
+
+    <!-- BOTTOM: laptop running Pi -->
+    <rect x="566" y="572" width="288" height="176" rx="10"/>
+    <rect x="580" y="586" width="260" height="148" rx="4" stroke-width="1.5"/>
+    <path d="M520 750 H900 L934 784 C934 790 930 794 924 794 H496 C490 794 486 790 486 784 Z"/>
+    <path d="M676 760 H744" stroke-width="1.6"/>
+    <!-- pi glyph + prompt -->
+    <g transform="translate(577.6,577.6) scale(0.136)" stroke-width="15">
+      <path d="M165 165 H517 V400 H400 V517 H282 V634 H165 Z"/>
+      <path d="M282 282 H400 V400 H282 Z"/>
+      <path d="M517 400 H634 V634 H517 Z"/>
+    </g>
+    
+    <path d="M602 684 H760 M602 698 H720 M602 712 H790" stroke-width="1.4"/>
+    <path d="M602 726 H624" stroke-width="3"/>
+
+    <!-- CONNECTIONS -->
+    <path d="M362 262 C420 252 466 262 506 278" stroke-width="1.6" stroke-dasharray="7 8"/>
+    <path d="M1050 292 C1000 300 956 296 914 284" stroke-width="1.6" stroke-dasharray="7 8"/>
+    <path d="M664 410 C660 470 676 520 690 566" stroke-width="1.6" stroke-dasharray="7 8"/>
+    <path d="M756 410 C760 470 744 520 730 566" stroke-width="1.6" stroke-dasharray="7 8"/>
+  </g>
+
+  <!-- sketch hatching (shadows) -->
+  <g stroke="#2a2a2a" stroke-width="0.9" stroke-linecap="round" opacity="0.55" filter="url(#pencil2)">
+    <path d="M500 806 L516 798 M524 808 L544 798 M552 808 L572 798 M580 808 L600 798 M608 808 L628 798 M636 808 L656 798 M664 808 L684 798 M692 808 L712 798 M720 808 L740 798 M748 808 L768 798 M776 808 L796 798 M804 808 L824 798 M832 808 L852 798 M860 808 L880 798 M888 808 L906 799"/>
+    <path d="M1074 372 L1088 364 M1100 374 L1118 365 M1130 374 L1148 365 M1160 374 L1178 365 M1190 374 L1208 365 M1220 374 L1238 365 M1250 374 L1268 365 M1280 374 L1298 365 M1308 372 L1322 365"/>
+    <path d="M196 424 L208 418 M218 426 L232 418 M242 426 L256 418 M266 426 L280 418 M290 424 L300 419"/>
+  </g>
+<g fill="#1d1d1d" stroke="none">
+    <text x="190" y="293" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="7.5" letter-spacing="1.2" font-weight="500">ANTHROPIC</text>
+    <text x="245" y="293" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial" font-size="9" font-weight="600" fill="#444">Microsoft</text>
+    <text x="310" y="293" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="9" font-weight="500" letter-spacing="-0.2">OpenAI</text>
+    <text x="1278" y="304" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="20" font-weight="700" letter-spacing="2">ZGX</text>
+    <text x="676" y="641" font-family="Menlo, monospace" font-size="34" font-weight="700">pi</text>
+    <text x="678" y="662" font-family="Menlo, monospace" font-size="13" letter-spacing="1">harness</text>
+  </g>
+</g>
+</svg>

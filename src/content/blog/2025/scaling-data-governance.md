@@ -2,15 +2,15 @@
 title: "Scaling Data Teams: The Case for Centralized Data Governance Standards"
 pubDatetime: 2026-01-07T09:00:00+01:00
 description: "How to maintain consistent data governance when multiple teams independently create and manage their own dbt models using centralized policies with decentralized execution."
-heroImage: /assets/img/2025/scaling-data-governance/dbt-mesh.jpg
+heroImage: /assets/img/2025/scaling-data-governance/cover-drawing.jpg
 tags: ["dwh", "data-governance", "dlt", "dbt", "duckdb", "python", "sql"]
 ---
 
-*In a dbt mesh architecture, multiple teams maintain independent dbt projects that can reference each other's models. Without shared governance standards, each team develops its own conventions—leading to the coordination challenges explored below.*
+*In a dbt mesh architecture, multiple teams maintain independent dbt projects that can reference each other's models. Without shared governance standards, each team develops its own conventions.*
 
 As organizations scale their data platforms with data mesh architectures, a practical challenge emerges: **how do you maintain consistent data governance when multiple teams independently create and manage their own data models?** Cross-domain data often lacks clear ownership, and upstream changes can break downstream systems without warning. Data mesh architectures benefit from governance structures that match their scale.
 
-The approach described here uses **centralized policies with decentralized execution**. This article covers why decentralized governance becomes difficult at scale, how centralized standards address this, and walks through an implementation using the [`dbt-data-governance-standards`](https://github.com/ekoepplin/dbt-data-governance-standards) package as a reference.
+The approach is **centralized policies with decentralized execution**. The reference implementation is the [`dbt-data-governance-standards`](https://github.com/ekoepplin/dbt-data-governance-standards) package.
 
 Every organization is different. The goal is to illustrate one approach that you can adapt for your own governance strategy.
 
@@ -50,7 +50,7 @@ models:
     # No governance metadata at all
 ```
 
-At a glance, this might seem fine—each team is documenting their models. But look closer:
+At a glance, each team is documenting their models. Look closer:
 
 - **Inconsistent field names**: `owner` vs `data_owner` vs nothing
 - **Inconsistent values**: `"sensitive"` vs `"CONFIDENTIAL"`, `"yes"` vs `false`
@@ -205,7 +205,7 @@ Alternatively, teams can write the same structure directly in YAML without using
 
 ## Dual Installation: Macros for Authors, Validation for CI
 
-The `dbt-data-data-governance-standards` package illustrates two complementary purposes through two installation methods:
+The `dbt-data-governance-standards` package illustrates two complementary purposes through two installation methods:
 
 ### 1. dbt Package: For Model Authors
 
@@ -258,7 +258,7 @@ models:
         pii_retention_days: 365
 ```
 
-Both approaches produce the same structure. The macro provides autocomplete and catches missing required fields at compile time, while direct YAML is simpler for teams that prefer not to use the macro. Choose whichever fits your workflow.
+Both approaches produce the same structure. The macro provides autocomplete and catches missing required fields at compile time, while direct YAML is simpler for teams that prefer not to use the macro.
 
 **Column-level metadata** is always written as plain YAML:
 
@@ -285,8 +285,6 @@ Both approaches produce the same structure. The macro provides autocomplete and 
             retention_date_field: true
 ```
 
-The macro approach makes compliance the path of least resistance—engineers get IDE autocomplete and don't need to memorize the schema. But teams who prefer plain YAML can use it directly; the validator checks the structure regardless of how it was authored.
-
 ### 2. Python Package: For CI/CD Validation
 
 The same package can be installed as a Python package for running validation:
@@ -305,10 +303,7 @@ Once installed, validate any dbt project:
 dbt-governance-validate --dbt-project /path/to/your/dbt/project
 ```
 
-What this approach means:
-
-- **Authors** get helpful macros that make writing compliant metadata easy
-- **CI/CD** gets a validation tool that ensures compliance is mandatory
+Authors get macros that make writing compliant metadata easy; CI/CD gets a validation tool that makes compliance mandatory.
 
 ---
 
@@ -394,7 +389,7 @@ Each error is specific and actionable. The engineer knows exactly which model, w
 
 ## PII and Compliance: Policy-Driven Validation
 
-Handling PII correctly is a practical requirement under regulations like GDPR, CCPA, and HIPAA. These impose specific requirements on how personal data must be managed, retained, and deleted. Regulations like GDPR, CCPA, and HIPAA impose specific requirements on how personal data must be managed, retained, and eventually deleted.
+Handling PII correctly is a practical requirement under regulations like GDPR, CCPA, and HIPAA. They impose specific requirements on how personal data must be managed, retained, and eventually deleted.
 
 ### Defining Retention Policies
 
@@ -443,7 +438,7 @@ def detect_invalid_retention_periods(models, validator):
                 errors.append(f"Model '{model['name']}': retention out of range")
 ```
 
-The key insight: policies are data, not code. When regulations change, update `retention_policies.yml`—no code deployment needed.
+Policies are data, not code: when regulations change, you update `retention_policies.yml`.
 
 ### Column-Level PII Metadata
 
@@ -518,8 +513,6 @@ When a model doesn't meet governance standards, CI fails with clear, actionable 
 ❌ Column 'email': missing anonymization_method
 ```
 
-The engineer knows exactly what to fix. No ambiguity, no interpretation.
-
 ### Comparison: Manual vs. Automated Enforcement
 
 | Manual Enforcement                   | Automated Enforcement                         |
@@ -528,7 +521,7 @@ The engineer knows exactly what to fix. No ambiguity, no interpretation.
 | Standards drift over months          | Standards checked on every commit             |
 | Audit requires manual file review    | Audit relies on CI validation history         |
 
-The implementation—GitHub Actions, pre-commit hooks, choice of validator—is straightforward once automated enforcement is in place.
+The implementation (GitHub Actions, pre-commit hooks, choice of validator) is straightforward once automated enforcement is in place.
 
 Here's a complete GitHub Actions workflow example:
 
@@ -602,19 +595,6 @@ The centralized approach doesn't remove team autonomy—teams still own their mo
 
 ## Conclusion
 
-Data governance at scale requires more than good intentions and documentation. It requires:
+The `dbt-data-governance-standards` package is one reference implementation: centralize the definition of governance standards, decentralize their application. Teams keep ownership of their models; the conventions live in one versioned place and get enforced in CI.
 
-1. **A single source of truth** for what compliant metadata looks like
-2. **Tools that make compliance easy** for the engineers writing models
-3. **Automated enforcement** that makes non-compliance impossible to merge
-
-The `dbt-data-governance-standards` package provides one reference implementation. By centralizing the definition of governance standards while decentralizing their application, organizations can scale their data mesh architectures while maintaining consistency.
-
-Practical outcomes of this approach:
-
-- Compliance audits can query metadata directly rather than reviewing files manually
-- New team members learn one standard that applies across all projects
-- GDPR deletion requests can be automated against documented PII fields
-- Data catalogs receive consistent metadata across all teams
-
-Start with one team. Validate the approach. Expand from there.
+Start with one team, validate the approach, and expand from there.

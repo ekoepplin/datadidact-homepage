@@ -2,21 +2,21 @@
 title: "Building a Lightweight Data Stack for immediate insights"
 pubDatetime: 2026-02-06T09:00:00+01:00
 description: "How I built a data warehouse with dlt, dbt, DuckLake, and DuckDB"
-heroImage: /assets/img/2026/dwh-on-a-lake/dwh-on-a-lake.png
+heroImage: /assets/img/2026/dwh-on-a-lake/cover-drawing.jpg
 tags: ["dwh", "dlt", "dbt", "duckdb", "analytics", "llm"]
 ---
 
 ## What This Is
 
-This implementation uses **dlt for ingestion, dbt for transformation, DuckLake for ACID storage, DuckDB for analytics**. The use case is modest — news articles from NewsAPI, transformed through staging/intermediate/mart layers — but the patterns transfer to other domains. The same code runs locally and in production on MotherDuck.
+This implementation uses **dlt for ingestion, dbt for transformation, DuckLake for ACID storage, DuckDB for analytics**. The use case is modest: news articles from NewsAPI, transformed through staging/intermediate/mart layers, but the patterns transfer to other domains. The same code runs locally and in production on MotherDuck.
 
-This article covers the architecture, implementation patterns, and tradeoffs of this stack.
+The rest of this article walks through the architecture and the tradeoffs.
 
 ## The Problem This Addresses
 
 Data pipelines face common operational challenges: schema changes break downstream processes, duplicate records corrupt analytics, accidental re-runs create inconsistent state, and validation failures are discovered late in the pipeline.
 
-Reliability features — schema contracts, incremental loading, merge-based deduplication, automated testing — historically required custom infrastructure. Modern tools provide these capabilities through configuration rather than custom code.
+Reliability features like schema contracts, incremental loading, merge-based deduplication and automated testing historically required custom infrastructure. Modern tools provide these capabilities through configuration instead of custom code.
 
 ---
 
@@ -34,7 +34,7 @@ def get_articles():
 
 That `write_disposition="merge"` with a `primary_key` means dlt performs upserts at the destination. Run the pipeline twice, get the same result.
 
-The `mode="json"` matters — Pydantic types like `HttpUrl` and `datetime` aren't natively serializable, so you need JSON mode to get clean dict output that dlt can write.
+The `mode="json"` matters: Pydantic types like `HttpUrl` and `datetime` aren't natively serializable, so you need JSON mode to get clean dict output that dlt can write.
 
 ### Validation at the source
 
@@ -110,7 +110,7 @@ uv run python newsapi_pipeline.py --dev
 
 `--dev` writes to local DuckLake, `--prod` writes to MotherDuck. For single-source workloads, an orchestrator isn't required; multiple sources may benefit from orchestration.
 
-Every load produces metadata — load IDs for lineage, record counts for anomaly detection. The `_dlt_load_id` and `_dlt_id` columns propagate through the entire transformation chain, so you can trace any mart row back to its ingestion batch.
+Every load produces metadata: load IDs for lineage, record counts for anomaly detection. The `_dlt_load_id` and `_dlt_id` columns propagate through the entire transformation chain, so you can trace any mart row back to its ingestion batch.
 
 ---
 
@@ -120,11 +120,11 @@ Every load produces metadata — load IDs for lineage, record counts for anomaly
 
 ### The layers
 
-The project follows staging → intermediate → mart. Staging cleans and standardizes raw data from DuckLake. Intermediate applies business logic — categorization, flags, derived fields. Mart aggregates for consumption. Each layer has a clear job, and the blast radius of any change is contained to the layer it belongs in.
+The project follows staging → intermediate → mart. Staging cleans and standardizes raw data from DuckLake. Intermediate applies business logic (categorization, flags, derived fields). Mart aggregates for consumption. Each layer has a clear job, and the blast radius of any change is contained to the layer it belongs in.
 
 ### How it actually works
 
-Staging focuses on renaming and standardizing — no business logic:
+Staging focuses on renaming and standardizing, no business logic:
 
 ```sql
 -- models/staging/stg_newsapi__articles_us_en.sql
@@ -145,7 +145,7 @@ SELECT
 FROM {{ ref('src_newsapi__articles_us_en') }}
 ```
 
-Note the `ref('src_newsapi__articles_us_en')` — this points to a thin raw model that wraps `{{ source('newsapi_ducklake', 'articles_us_en') }}`. That indirection lets dbt manage the dependency graph while the source YAML handles the DuckLake attach configuration (different database aliases for dev vs prod).
+Note the `ref('src_newsapi__articles_us_en')`: it points to a thin raw model that wraps `{{ source('newsapi_ducklake', 'articles_us_en') }}`. That indirection lets dbt manage the dependency graph while the source YAML handles the DuckLake attach configuration (different database aliases for dev vs prod).
 
 Business logic lives in the intermediate layer:
 
@@ -162,7 +162,7 @@ FROM {{ ref('stg_newsapi__articles_us_en') }}
 WHERE published_at IS NOT NULL
 ```
 
-The `categorize_topic` and `flag_contains_any` macros centralize the business logic — defined once, used everywhere:
+The `categorize_topic` and `flag_contains_any` macros centralize the business logic: defined once, used everywhere:
 
 ```sql
 {% macro categorize_topic(column) %}
@@ -204,8 +204,6 @@ WHERE article_date >= DATE '2024-01-01';
 -- 2024-01-14   | Wired         | 15             | 6
 ```
 
-From API to insight: dlt handles ingestion, dbt handles transformation, DuckLake handles storage, and DuckDB handles queries.
-
 ### Testing is configuration
 
 Data quality tests live in YAML alongside the models:
@@ -226,7 +224,7 @@ models:
         data_tests: [not_null]
 ```
 
-`dbt run && dbt test` — that's it. CI enforces it on every PR:
+`dbt run && dbt test`, that's it. CI enforces it on every PR:
 
 ```yaml
 # From .github/workflows/dbt-build-prod.yml (inside transformation/)
@@ -241,9 +239,9 @@ A DevContainer includes all tools pre-configured, so onboarding is: clone, open 
 
 ## DuckDB + DuckLake: Storage and Compute
 
-DuckDB is the query engine. DuckLake is the storage layer — it adds ACID transactions and a metadata catalog on top of Parquet files.
+DuckDB is the query engine. DuckLake is the storage layer; it adds ACID transactions and a metadata catalog on top of Parquet files.
 
-DuckDB reads everything — Parquet, CSV, JSON, remote URLs, other databases via extensions:
+DuckDB reads everything: Parquet, CSV, JSON, remote URLs, other databases via extensions:
 
 ```sql
 SELECT * FROM read_parquet('gs://bucket/data/*.parquet')
@@ -300,7 +298,7 @@ motherduck:
 
 Dev uses DuckDB in-memory with a local DuckLake catalog. Prod uses MotherDuck with a cloud DuckLake catalog. The SQL is identical. Edge cases that appear in production can be reproduced locally.
 
-DuckDB's PostgreSQL-compatible SQL syntax means queries are portable — if you need to move to PostgreSQL or another engine, the rewrites are minimal.
+DuckDB's PostgreSQL-compatible SQL syntax means queries are portable. If you need to move to PostgreSQL or another engine, the rewrites are minimal.
 
 ---
 
@@ -326,11 +324,11 @@ DuckDB's PostgreSQL-compatible SQL syntax means queries are portable — if you 
          └─────────────────┘
 ```
 
-The tools fit together mostly because they share open standards — Parquet for files, SQL for queries, Python and YAML for configuration. dlt writes to DuckLake (Parquet + ACID catalog). dbt reads from DuckLake via DuckDB's attach mechanism. There wasn't much glue code needed to connect them.
+The tools fit together mostly because they share open standards: Parquet for files, SQL for queries, Python and YAML for configuration. dlt writes to DuckLake (Parquet + ACID catalog). dbt reads from DuckLake via DuckDB's attach mechanism. There wasn't much glue code needed to connect them.
 
 ### LLM-assisted development
 
-Because the entire stack is text files — Python, SQL, YAML, Jinja — it's straightforward to work on with an LLM. The patterns are declarative and repetitive enough (`@dlt.resource`, `ref()`, macros) that an LLM can help scaffold new pipelines, write dbt models, or debug failures by tracing through the DAG.
+Because the entire stack is text files (Python, SQL, YAML, Jinja), it's straightforward to work on with an LLM. The patterns are declarative and repetitive enough (`@dlt.resource`, `ref()`, macros) that an LLM can help scaffold new pipelines, write dbt models, or debug failures by tracing through the DAG.
 
 The fast local feedback loop (DuckDB runs in seconds) makes it practical to iterate with LLM-generated code and verify as you go. Understanding the underlying mechanics remains necessary.
 
@@ -349,11 +347,9 @@ For a single data source at moderate scale, this stack is sufficient. Scaling be
 
 ---
 
-## Summary
+## Where This Leaves the Stack
 
-This implementation demonstrates that dlt, dbt, DuckLake, and DuckDB provide a complete data stack for moderate-scale workloads. Schema validation, merge-based deduplication, ACID transactions, automated testing, and data lineage are available through configuration rather than custom infrastructure.
-
-Future enhancements could include additional data sources, a semantic layer, and monitoring. For single-source pipelines at moderate scale, this stack provides a solid foundation.
+For single-source pipelines at moderate scale, configuration replaces the custom infrastructure this stack is built to avoid: schema validation, deduplication, ACID writes, testing, lineage. The open candidates for the next step are more data sources, a semantic layer, and monitoring.
 
 ---
 

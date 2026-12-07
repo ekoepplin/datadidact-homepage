@@ -85,7 +85,7 @@ The [Data Contract CLI](https://docs.datacontract.com/) is an open-source implem
 | **Who can read it** | Whoever opens the dbt project | Any person, and any tool that speaks ODCS |
 | **Role** | Enforces the shape at build time | Defines the promise |
 
-**dbt enforces, ODCS defines.** You want both, connected.
+dbt enforces, ODCS defines. You want both, connected.
 
 ---
 
@@ -164,13 +164,13 @@ You can check that a file follows the standard with `datacontract lint`, and che
 
 ## Two Payoffs From One File
 
-Here's the core idea of this article in one picture:
+Here's the whole idea in one picture:
 
 ![One contract file feeding executed checks on one side and readable metadata on the other](/assets/img/2026/data-contracts/contract-uses.png)
 
 *On the left, tools execute the contract. On the right, people and tools read it. Each half needs the other.*
 
-The left side is where trust comes from. The right side is the metadata repository. Let's look at each.
+The left side is where trust comes from. The right side is the metadata repository.
 
 ---
 
@@ -239,8 +239,6 @@ All of this only works where something runs the contract. Having a contract file
 
 **A wrong rule that runs gets fixed. A wrong rule that doesn't run looks like governance.**
 
-**A contract only protects you where something executes it.**
-
 ---
 
 ## Payoff 2: A Metadata Repository for Free
@@ -293,7 +291,7 @@ A catalog shows whatever the contracts say, including what's missing or wrong. T
 - **Empty fields stay empty.** One card has no team, because nobody wrote one into that contract. A catalog makes such gaps visible, which is useful, but it can't fill them.
 - **Logical and physical types drift.** The staging page lists `published_at` as a `date`. The fix for the timestamp bug updated the `physicalType` and missed the `logicalType`. Nothing in the catalog warns you. `datacontract test` does: it compares the logical type with the real column and fails.
 
-**Metadata nobody checks slowly turns into fiction.** The two payoffs depend on each other.
+Metadata nobody checks slowly turns into fiction. The two payoffs depend on each other.
 
 ---
 
