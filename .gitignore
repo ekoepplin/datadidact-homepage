@@ -39,3 +39,10 @@ src/content/temp/
 # jetbrains setting folder
 .idea/
 CLAUDE.md
+# Workflow standard: agent and workflow files stay local in public repos
+# (~/repos/agentic-toolbox/docs/workflow-standard.md, ADR 0008)
+/AGENTS.md
+/GLOSSARY.md
+/agentic-workflow/
+/docs/agents/
+/docs/adr/
