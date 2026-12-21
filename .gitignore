@@ -40,11 +40,12 @@ src/content/temp/
 .idea/
 CLAUDE.md
 # Workflow standard: agent and workflow files stay local in public repos
-# (~/repos/agentic-toolbox/docs/workflow-standard.md, ADR 0008)
+# (~/repos/agentic-toolbox/docs/workflow-standard.md, ADR 0008/0009).
+# No trailing slash: these paths are symlinks into ~/repos/agent-workspace, Git sees them as files.
 /AGENTS.md
 /GLOSSARY.md
-/agentic-workflow/
-/docs/agents/
-/docs/adr/
+/agentic-workflow
+/docs/agents
+/docs/adr
 /CLAUDE.md
 /CLAUDE.MD
